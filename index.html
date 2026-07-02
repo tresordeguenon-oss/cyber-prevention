@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exposé : La Cybercriminalité</title>
+    <style>
+        /* Design global et arrière-plan */
+        body {
+            background-color: #0a0a0a;
+            color: #00ff66;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Conteneurs pour l'effet de code défilant à gauche et à droite */
+        .matrix-side {
+            position: fixed;
+            top: 0;
+            width: 15vw; /* Occupe l'espace vide sur les côtés */
+            height: 100vh;
+            color: rgba(0, 255, 102, 0.15); /* Couleur verte transparente */
+            font-size: 0.75rem;
+            overflow: hidden;
+            z-index: -1;
+            user-select: none;
+            line-height: 1.2;
+        }
+
+        .matrix-left { left: 5px; }
+        .matrix-right { right: 5px; }
+
+        /* Animation CSS pour faire descendre le texte */
+        .scroll-text {
+            display: inline-block;
+            animation: matrixMove 20s linear infinite;
+        }
+
+        @keyframes matrixMove {
+            0% { transform: translateY(-50%); }
+            100% { transform: translateY(0%); }
+        }
+
+        /* Boîte principale (Conteneur) au centre */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(18, 18, 18, 0.95);
+            border-left: 2px solid #00ff66;
+            border-right: 2px solid #00ff66;
+            padding: 30px 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.2);
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #00ff66;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px #00ff66;
+            margin: 0;
+        }
+
+        .section {
+            background-color: #151515;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #00ffff;
+            border-bottom: 1px solid #00ffff;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        ul {
+            list-style-type: square;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #ff007f;
+        }
+
+        button {
+            background-color: #00ff66;
+            color: #121212;
+            border: none;
+            padding: 10px 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: 'Courier New', sans-serif;
+            box-shadow: 0 3px 0 #00aa44;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        button:hover {
+            background-color: #00ffff;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        .btn-piege {
+            background-color: #ff007f;
+            color: white;
+            padding: 15px 20px;
+            box-shadow: 0 3px 0 #aa0055;
+        }
+
+        .btn-reset {
+            background-color: #444;
+            color: white;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            box-shadow: 0 3px 0 #222;
+        }
+
+        #quiz-result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .ia-input {
+            width: 100%;
+            max-width: 500px;
+            background-color: #000;
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            box-sizing: border-box;
+            margin-top: 5px;
+        }
+
+        .ia-response {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #050505;
+            border-left: 3px solid #00ffff;
+            color: #00ffff;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="matrix-side matrix-left"><div class="scroll-text" id="code-left"></div></div>
+    <div class="matrix-side matrix-right"><div class="scroll-text" id="code-right"></div></div>
+
+    <div class="container">
+
+        <header>
+            <h1>[ SYSTEM_OVERRIDE: CYBERCRIMINALITÉ ]</h1>
+            <p>Présenté par : Tresor</p>
+        </header>
+
+        <div class="section" style="text-align: center;">
+            <h2>Démonstration de Piège</h2>
+            <p>Clique ici pour voir ce qui se passe :</p>
+            <button class="btn-piege" onclick="activerPiege()">
+               Clique ici pour gagner 5000 euros !
+            </button>
+            <br><br>
+            <button class="btn-reset" onclick="annulerPiege()">Réinitialiser l'écran</button>
+        </div>
+
+        <div class="section">
+            <h2>1. Qu'est-ce que c'est ?</h2>
+            <p>La <strong>cybercriminalité</strong> désigne toutes les infractions pénales qui sont commises sur Internet ou contre des systèmes informatiques.</p>
+        </div>
+
+        <div class="section">
+            <h2>2. Les principales cyberattaques</h2>
+            <ul>
+                <li><strong>Le Phishing :</strong> Un faux e-mail pour voler tes mots de passe.</li>
+                <li><strong>Les Malwares :</strong> Des virus cachés pour espionner.</li>
+                <li><strong>Le Ransomware :</strong> Un virus qui bloque l'ordinateur et demande de l'argent.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>3. Quiz : Testons la classe !</h2>
+            <p>Si tu reçois un mail bizarre qui te demande ton mot de passe, c'est quoi ?</p>
+            <button onclick="verifierReponse('faux')">A) Un ami qui me veut du bien</button>
+            <button onclick="verifierReponse('vrai')">B) Du Phishing, je supprime</button>
+            <div id="quiz-result"></div>
+        </div>
+
+        <div class="section">
+            <h2>4. IA Terminal : Pose tes questions</h2>
+            <p>Saisis une question (ex: createur, phishing, malware) :</p>
+            <input type="text" id="ia-question" class="ia-input" placeholder="Qui est le créateur ?">
+            <br>
+            <button onclick="demanderIA()">Poser la question</button>
+            <div class="ia-response" id="ia-output">> En attente...</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Générateur automatique de faux code en JavaScript pour remplir les colonnes animées
+        const leftBox = document.getElementById('code-left');
+        const rightBox = document.getElementById('code-right');
+        
+        let binaryData = "";
+        for (let i = 0; i < 60; i++) {
+            binaryData += "011010 100111<br>ERR_SYS<br>BYPASS<br>000110 110100<br>ONLINE<br>-------<br>";
+        }
+        
+        // On double la dose pour créer une boucle infinie fluide en CSS
+        leftBox.innerHTML = binaryData + binaryData;
+        rightBox.innerHTML = binaryData + binaryData;
+
+        // Fonctions pour le piège
+        function activerPiege() {
+            document.body.style.backgroundColor = 'red';
+            alert('Tu as été hacker !');
+        }
+
+        function annulerPiege() {
+            document.body.style.backgroundColor = '#0a0a0a';
+        }
+
+        // Fonction pour le Quiz
+        function verifierReponse(choix) {
+            const resultat = document.getElementById('quiz-result');
+            if (choix === 'vrai') {
+                resultat.innerHTML = "✅ BIEN JOUÉ ! C'est du phishing.";
+                resultat.style.color = "#00ff66";
+            } else {
+                resultat.innerHTML = "❌ ERREUR ! Tu t'es fait avoir.";
+                resultat.style.color = "#ff007f";
+            }
+        }
+
+        // Fonction pour l'IA
+        function demanderIA() {
+            const question = document.getElementById('ia-question').value.toLowerCase();
+            const output = document.getElementById('ia-output');
+            
+            if (question.includes("createur") || question.includes("créateur") || question.includes("qui a fait")) {
+                output.innerHTML = "> Accès système...\nCréateur détecté : Tresor Deguenon (Tresorhys Dev)";
+            } else if (question.includes("phishing") || question.includes("hameçonnage")) {
+                output.innerHTML = "> Le phishing est une technique pour voler des informations personnelles en se faisant passer pour quelqu'un d'autre.";
+            } else if (question.includes("malware") || question.includes("virus")) {
+                output.innerHTML = "> Un malware est un logiciel espion ou destructeur injecté dans un système.";
+            } else if (question.includes("ransomware")) {
+                output.innerHTML = "> Un ransomware bloque vos fichiers et réclame de l'argent.";
+            } else {
+                output.innerHTML = "> Commande inconnue. Pose une question sur le 'createur', 'phishing' ou 'malware'.";
+            #test {
+  color: gray;
+}
+/* Design global et arrière-plan */
+body {
+    background-color: #0a0a0a;
+    color: #00ff66;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+/* Conteneurs pour l'effet de code défilant à gauche et à droite */
+.matrix-side {
+    position: fixed;
+    top: 0;
+    width: 15vw;
+    height: 100vh;
+    color: rgba(0, 255, 102, 0.15);
+    font-size: 0.75rem;
+    overflow: hidden;
+    z-index: -1;
+    user-select: none;
+    line-height: 1.2;
+}
+
+.matrix-left { left: 5px; }
+.matrix-right { right: 5px; }
+
+/* Animation CSS pour faire descendre le texte */
+.scroll-text {
+    display: inline-block;
+    animation: matrixMove 20s linear infinite;
+}
+
+@keyframes matrixMove {
+    0% { transform: translateY(-50%); }
+    100% { transform: translateY(0%); }
+}
+
+/* Boîte principale (Conteneur) au centre */
+.container {
+    width: 100%;
+    max-width: 800px;
+    background-color: rgba(18, 18, 18, 0.95);
+    border-left: 2px solid #00ff66;
+    border-right: 2px solid #00ff66;
+    padding: 30px 20px;
+    box-shadow: 0 0 30px rgba(0, 255, 102, 0.2);
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid #00ff66;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px #00ff66;
+    margin: 0;
+}
+
+.section {
+    background-color: #151515;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #00ffff;
+    border-bottom: 1px solid #00ffff;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+ul {
+    list-style-type: square;
+    line-height: 1.6;
+}
+
+strong {
+    color: #ff007f;
+}
+
+button {
+    background-color: #00ff66;
+    color: #121212;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-}
+        }
+    </script>
+
+</body>
+</html>
+
+addEventListener('load', function(e) {
+  document.querySelector('#test').innerHTML = 'Prevention contre (_La Cybercriminalité_)';
+});
+// Générateur automatique de faux code pour remplir les colonnes animées
+const leftBox = document.getElementById('code-left');
+const rightBox = document.getElementById('code-right');
+
+let binaryData = "";
+for (let i = 0; i < 60; i++) {
+    binaryData += "011010 100111<br>ERR_SYS<br>BYPASS<br>000110 110100<br>ONLINE<br>-------<br>";
+}
+
+if (leftBox && rightBox) {
+    leftBox.innerHTML = binaryData + binaryData;
+    rightBox.innerHTML = binaryData + binaryData;
+}
+
+// Fonctions pour le piège (Bouton 5000€)
+function activerPiege() {
+    document.body.style.backgroundColor = 'red';
+    alert('Tu as été hacker !');
+}
+
+function annulerPiege() {
+    document.body.style.backgroundColor = '#0a0a0a';
+}
+
+// Fonction pour le Quiz
+function verifierReponse(choix) {
+    const resultat = document.getElementById('quiz-result');
+    if (choix === 'vrai') {
+        resultat.innerHTML = "✅ BIEN JOUÉ ! C'est du phishing.";
+        resultat.style.color = "#00ff66";
+    } else {
+        resultat.innerHTML = "❌ ERREUR ! Tu t'es fait avoir.";
+        resultat.style.color = "#ff007f";
+    }
+}
+
+// Fonction pour l'IA Terminal
+function demanderIA() {
+    const question = document.getElementById('ia-question').value.toLowerCase();
+    const output = document.getElementById('ia-output');
+    
+    if (question.includes("createur") || question.includes("créateur") || question.includes("qui a fait")) {
+        output.innerHTML = "> Accès système...\nCréateur détecté : Tresor Deguenon (Tresorhys Dev)";
+    } else if (question.includes("phishing") || question.includes("hameçonnage")) {
+        output.innerHTML = "> Le phishing est une technique pour voler des informations personnelles en se faisant passer pour quelqu'un d'autre.";
+    } else if (question.includes("malware") || question.includes("virus")) {
+        output.innerHTML = "> Un malware est un logiciel espion ou destructeur injecté dans un système.";
+    } else if (question.includes("ransomware")) {
+        output.innerHTML = "> Un ransomware bloque vos fichiers et réclame de l'argent.";
+    } else {
+        output.innerHTML = "> Commande inconnue. Pose une question sur le 'createur', 'phishing' ou 'malware'.";
+    }
+}
+<button>like</button>
